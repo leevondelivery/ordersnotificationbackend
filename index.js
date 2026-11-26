@@ -100,12 +100,12 @@ async function notifyLoggedInOwners(order) {
     if (Expo.isExpoPushToken(owner.fcmToken)) {
       messages.push({
         to: owner.fcmToken,
-        sound: 'default',
+        sound: 'order_ring.wav',
         title: payload.title,
         body: payload.body,
         data: payload.data,
         priority: 'high',
-        channelId: 'orders',
+        channelId: 'orders-ring',
       });
     } else {
       console.warn(`Owner ${owner.ownerId} has non-Expo token: ${owner.fcmToken}`);
